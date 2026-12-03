@@ -7,137 +7,76 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#f5f5f5; color:#111; }
-header { background:#111; color:white; padding:20px; text-align:center; position:sticky; top:0; z-index:10; }
-header h1 { font-size:28px; letter-spacing:1px; }
-header h1 span { color:#ff5a00; }
-header p { opacity:.8; margin-top:5px; font-size:14px; }
-.hero { background:linear-gradient(135deg,#111,#333); color:white; padding:40px 20px; text-align:center; }
+header { background:#000; color:white; padding:15px 20px; text-align:center; position:sticky; top:0; z-index:20; }
+header img.logo { width:130px; max-width:70%; border-radius:12px; }
+header p { opacity:.8; margin-top:8px; font-size:14px; }
+.cart-btn { position:fixed; top:12px; right:12px; background:#1e90ff; color:#fff; border:none; padding:12px 16px; border-radius:30px; font-weight:bold; z-index:50; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.3); }
+.hero { background:linear-gradient(135deg,#000,#0a2a5e); color:white; padding:40px 20px; text-align:center; }
 .hero h2 { font-size:26px; margin-bottom:10px; }
 .hero p { opacity:.9; max-width:600px; margin:0 auto 20px; line-height:1.5; }
 .btn-wa { display:inline-block; background:#25D366; color:white; padding:14px 22px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:16px; }
-.btn-wa:hover { background:#1eb856; }
-.badge-top { background:#ff5a00; color:white; display:inline-block; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:bold; margin-bottom:12px; }
+.badge-top { background:#1e90ff; color:white; display:inline-block; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:bold; margin-bottom:12px; }
 .container { max-width:1100px; margin:0 auto; padding:20px; }
 h3.section { font-size:22px; margin:20px 0 15px; }
 .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:18px; }
 .card { background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.08); display:flex; flex-direction:column; }
-.card img { width:100%; height:260px; object-fit:cover; background:#eee; }
+.card img { width:100%; height:260px; object-fit:cover; background:#eee; cursor:zoom-in; }
 .card-body { padding:16px; flex:1; display:flex; flex-direction:column; }
-.tag { font-size:11px; font-weight:bold; color:#ff5a00; text-transform:uppercase; letter-spacing:.5px; }
+.tag { font-size:11px; font-weight:bold; color:#1e90ff; text-transform:uppercase; }
 .card-body h4 { font-size:18px; margin:6px 0; line-height:1.3; }
 .card-body p { font-size:14px; color:#555; line-height:1.5; flex:1; }
 .price-row { display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
 .price { font-size:22px; font-weight:bold; }
-.price small { font-size:13px; color:#777; font-weight:normal; }
-.btn { display:block; text-align:center; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px; }
-.btn-buy { background:#111; color:white; }
-.btn-pers { background:#fff3eb; color:#ff5a00; border:1px solid #ff5a00; }
+.btn { display:block; text-align:center; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px; cursor:pointer; border:none; width:100%; font-size:15px; }
+.btn-buy { background:#000; color:white; }
+.btn-pers { background:#e6f2ff; color:#1e90ff; border:1px solid #1e90ff; }
 .info { background:white; border-radius:16px; padding:20px; margin-top:25px; line-height:1.6; }
-.info h4 { margin-bottom:8px; }
-.info ul { padding-left:18px; color:#444; }
 footer { text-align:center; padding:30px 15px; color:#777; font-size:13px; }
-.pill { display:inline-block; background:#ffe8d9; color:#ff5a00; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold; }
+.pill { display:inline-block; background:#dbeafe; color:#1e90ff; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold; }
+/* COS */
+.cart-drawer { position:fixed; top:0; right:-100%; width:360px; max-width:92%; height:100%; background:#fff; z-index:100; transition:.3s; padding:20px; overflow:auto; box-shadow:-5px 0 20px rgba(0,0,0,.2); }
+.cart-drawer.open { right:0; }
+.cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; z-index:90; }
+.cart-overlay.show { display:block; }
+.cart-item { display:flex; gap:10px; border-bottom:1px solid #eee; padding:12px 0; align-items:center; }
+.cart-item img { width:60px; height:60px; object-fit:cover; border-radius:10px; }
+.cart-item b { font-size:14px; }
+.qty { display:flex; gap:8px; align-items:center; margin-top:6px; }
+.qty button { width:26px; height:26px; border-radius:50%; border:1px solid #ddd; background:#f5f5f5; font-weight:bold; cursor:pointer; }
+.remove { color:#e00; font-size:12px; background:none; border:none; cursor:pointer; margin-left:auto; }
+/* POZA MARE */
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:200; padding:15px; }
+.lightbox.show { display:flex; }
+.lightbox img { max-width:95%; max-height:85%; border-radius:12px; }
+.lightbox span { position:absolute; top:15px; right:20px; color:#fff; font-size:32px; cursor:pointer; }
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Layer<span>Bond3D</span></h1>
-  <p>Printare 3D • Decor • Auto • Personalizat</p>
-</header>
-
-<div class="hero">
-  <span class="badge-top">100% PRINTAT DE NOI, ÎN ROMÂNIA</span>
-  <h2>Produse reale, printate de noi pentru tine</h2>
-  <p>Nu sunt poze de pe internet. Sunt produsele noastre, printate cu drag. Dacă vrei altă culoare, alt nume sau alt model, îți facem personalizat!</p>
-  <a class="btn-wa" href="https://wa.me/40748340919?text=Salut%20LayerBond3D!%20Vreau%20sa%20comand" target="_blank">💬 Comandă pe WhatsApp - 0748 340 919</a>
+<button class="cart-btn" onclick="toggleCart(true)">🛒 Coș (<span id="cartCount">0</span>)</button>
+<header><img class="logo" src="layer.PNG"><p>Printare 3D • Decor • Auto • Personalizat</p></header>
+<div class="hero"><span class="badge-top">100% PRINTAT DE NOI, ÎN ROMÂNIA</span><h2>Produse reale, printate de noi pentru tine</h2><p>Apasă pe poză ca s-o vezi mare. Adaugă mai multe produse în coș, și le comanzi pe toate odată!</p><a class="btn-wa" href="https://wa.me/40748340919?text=Salut%20LayerBond3D!" target="_blank">💬 WhatsApp - 0748 340 919</a></div>
+<div class="container"><h3 class="section">🛍️ Produsele noastre</h3><div class="grid">
+<div class="card"><img src="bust-apollo.JPG" onclick="openImg(this.src)"><div class="card-body"><span class="tag">Decor • Bestseller</span><h4>Ghiveci Bust Apollo</h4><p>Ghiveci decorativ bust Apollo. Perfect pentru plante, birou sau living.</p><div class="price-row"><div class="price">100 lei</div><span class="pill">În stoc</span></div><button class="btn btn-buy" onclick="addToCart('Ghiveci Bust Apollo',100,'bust-apollo.JPG')">+ Adaugă în coș</button><a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Bust%20Apollo%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a></div></div>
+<div class="card"><img src="golf-gti.JPG" onclick="openImg(this.src)"><div class="card-body"><span class="tag">Auto • Viral</span><h4>Suport Chei Perete - Bot Golf 5 GTI</h4><p>Suport de chei de perete în formă de bot Golf 5 GTI.</p><div class="price-row"><div class="price">90 lei</div><span class="pill">În stoc</span></div><button class="btn btn-buy" onclick="addToCart('Suport Chei Golf 5 GTI',90,'golf-gti.JPG')">+ Adaugă în coș</button><a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Golf%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a></div></div>
+<div class="card"><img src="luna.JPG" onclick="openImg(this.src)"><div class="card-body"><span class="tag">Decor • Nou</span><h4>Lampă / Suport Lumânare Lună</h4><p>Lampă decorativă Lună cu suport. Atmosferă cozy seara.</p><div class="price-row"><div class="price">69 lei</div><span class="pill">În stoc</span></div><button class="btn btn-buy" onclick="addToCart('Lampa Luna',69,'luna.JPG')">+ Adaugă în coș</button><a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Lampa%20Luna%20PERSONALIZATA" target="_blank">✨ Vreau personalizat</a></div></div>
+<div class="card"><img src="suport-pahar.JPG" onclick="openImg(this.src)"><div class="card-body"><span class="tag">Auto</span><h4>Suport Pahar Auto Dublu</h4><p>Suport pahar auto dublu, reglabil.</p><div class="price-row"><div class="price">99,99 lei</div><span class="pill">În stoc</span></div><button class="btn btn-buy" onclick="addToCart('Suport Pahar Auto Dublu',99.99,'suport-pahar.JPG')">+ Adaugă în coș</button><a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Pahar%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a></div></div>
+<div class="card"><img src="clips-centura.JPG" onclick="openImg(this.src)"><div class="card-body"><span class="tag">Auto • Ofertă</span><h4>Set Clips Centură Siguranță</h4><p>Set clips centură + dopuri. Set complet, negru mat.</p><div class="price-row"><div class="price">19,99 lei</div><span class="pill">În stoc</span></div><button class="btn btn-buy" onclick="addToCart('Set Clips Centura',19.99,'clips-centura.JPG')">+ Adaugă în coș</button><a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Clips%20Centura%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a></div></div>
 </div>
-
-<div class="container">
-  <h3 class="section">🛍️ Produsele noastre</h3>
-
-  <div class="grid">
-
-    <div class="card">
-      <img src="bust-apollo.JPG" alt="Ghiveci Bust Apollo">
-      <div class="card-body">
-        <span class="tag">Decor • Bestseller</span>
-        <h4>Ghiveci Bust Apollo</h4>
-        <p>Ghiveci decorativ bust Apollo. Perfect pentru plante, birou sau living. Arată ca de pe Pinterest!</p>
-        <div class="price-row"><div class="price">100 lei</div><span class="pill">În stoc</span></div>
-        <a class="btn btn-buy" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Ghiveci%20Bust%20Apollo%20-%20100%20lei" target="_blank">Comandă acum</a>
-        <a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Bust%20Apollo%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="golf-gti.JPG" alt="Suport Chei Golf GTI">
-      <div class="card-body">
-        <span class="tag">Auto • Viral</span>
-        <h4>Suport Chei Perete - Bot Golf 5 GTI</h4>
-        <p>Suport de chei de perete în formă de bot Golf 5 GTI. Pentru fanii adevărați Golf! Cadou perfect.</p>
-        <div class="price-row"><div class="price">90 lei</div><span class="pill">În stoc</span></div>
-        <a class="btn btn-buy" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Chei%20Golf%20GTI%20-%2090%20lei" target="_blank">Comandă acum</a>
-        <a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Golf%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="luna.JPG" alt="Lampa Luna">
-      <div class="card-body">
-        <span class="tag">Decor • Nou</span>
-        <h4>Lampă / Suport Lumânare Lună</h4>
-        <p>Lampă decorativă Lună cu suport. Atmosferă cozy seara. Superbă pentru dormitor sau cadou.</p>
-        <div class="price-row"><div class="price">69 lei</div><span class="pill">În stoc</span></div>
-        <a class="btn btn-buy" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Lampa%20Luna%20-%2069%20lei" target="_blank">Comandă acum</a>
-        <a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Lampa%20Luna%20PERSONALIZATA" target="_blank">✨ Vreau personalizat</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="suport-pahar.JPG" alt="Suport Pahar Auto">
-      <div class="card-body">
-        <span class="tag">Auto</span>
-        <h4>Suport Pahar Auto Dublu</h4>
-        <p>Suport pahar auto dublu, reglabil. Nu mai verși nimic în mașină. Se potrivește la orice mașină.</p>
-        <div class="price-row"><div class="price">99,99 lei</div><span class="pill">În stoc</span></div>
-        <a class="btn btn-buy" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Pahar%20Auto%20Dublu%20-%2099.99%20lei" target="_blank">Comandă acum</a>
-        <a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Suport%20Pahar%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="clips-centura.JPG" alt="Clips Centura">
-      <div class="card-body">
-        <span class="tag">Auto • Ofertă</span>
-        <h4>Set Clips Centură Siguranță</h4>
-        <p>Set clips centură + dopuri. Set complet, negru mat. Practic și discret.</p>
-        <div class="price-row"><div class="price">19,99 lei <small>/ setul</small></div><span class="pill">În stoc</span></div>
-        <a class="btn btn-buy" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Set%20Clips%20Centura%20-%2019.99%20lei" target="_blank">Comandă acum</a>
-        <a class="btn btn-pers" href="https://wa.me/40748340919?text=Salut!%20Vreau%20Clips%20Centura%20PERSONALIZAT" target="_blank">✨ Vreau personalizat</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="info">
-    <h4>✨ Cum funcționează personalizarea?</h4>
-    <ul>
-      <li>Ne scrii pe WhatsApp ce vrei: culoare, nume, alt model</li>
-      <li>Îți spunem prețul în funcție de ce vrei tu - prețul diferă la personalizat</li>
-      <li>Noi printăm, tu primești produs unic, doar al tău!</li>
-    </ul>
-    <br>
-    <h4>🚚 Livrare</h4>
-    <p>Trimitere rapidă în toată România. Plată la livrare sau prin transfer, cum îți e ție mai ușor. Detalii pe WhatsApp la 0748 340 919.</p>
-    <br>
-    <a class="btn-wa" href="https://wa.me/40748340919?text=Salut%20LayerBond3D!%20Am%20o%20intrebare" target="_blank">💬 Scrie-ne pe WhatsApp</a>
-  </div>
-</div>
-
-<footer>
-  © 2026 LayerBond3D • Printat cu drag în România • WhatsApp: 0748 340 919
-</footer>
-
+<div class="info"><h4>✨ Cum funcționează personalizarea?</h4><p>Ne scrii pe WhatsApp ce vrei: culoare, nume, alt model. Îți spunem prețul și noi printăm, tu primești produs unic!</p><br><h4>🚚 Livrare</h4><p>Trimitere rapidă în toată România. Detalii pe WhatsApp la 0748 340 919.</p></div></div>
+<footer>© 2026 LayerBond3D • Printat cu drag în România • WhatsApp: 0748 340 919</footer>
+<div class="cart-overlay" id="overlay" onclick="toggleCart(false)"></div>
+<div class="cart-drawer" id="drawer"><h2>🛒 Coșul tău</h2><p style="color:#777;font-size:13px;margin:8px 0">Poți pune mai multe produse, schimbi cantitatea, și le trimiți pe toate odată pe WhatsApp.</p><div id="cartItems"></div><div id="cartTotal" style="font-size:20px;font-weight:bold;margin:15px 0"></div><a id="checkoutBtn" class="btn btn-wa" style="display:block;text-align:center" href="#" target="_blank">Trimite comanda pe WhatsApp 💬</a><button class="btn" style="background:#eee" onclick="toggleCart(false)">Continuă cumpărăturile</button></div>
+<div class="lightbox" id="lightbox" onclick="closeImg()"><span>✕</span><img id="lightImg" src=""></div>
+<script>
+let cart=[];
+function addToCart(name,price,img){let f=cart.find(i=>i.name===name); if(f) f.qty++; else cart.push({name,price,img,qty:1}); renderCart(); toggleCart(true);}
+function renderCart(){let el=document.getElementById('cartItems'); let count=cart.reduce((a,i)=>a+i.qty,0); document.getElementById('cartCount').innerText=count; if(cart.length===0){el.innerHTML='<p style="padding:20px 0;color:#777">Coșul e gol. Adaugă produse!</p>'; document.getElementById('cartTotal').innerText=''; document.getElementById('checkoutBtn').style.display='none'; return;} el.innerHTML=cart.map((it,idx)=>`<div class="cart-item"><img src="${it.img}"><div><b>${it.name}</b><div>${it.price} lei</div><div class="qty"><button onclick="changeQty(${idx},-1)">-</button><span>${it.qty}</span><button onclick="changeQty(${idx},1)">+</button></div></div><button class="remove" onclick="removeItem(${idx})">Șterge</button></div>`).join(''); let total=cart.reduce((a,i)=>a+i.price*i.qty,0); document.getElementById('cartTotal').innerText='Total: '+total.toFixed(2)+' lei'; let msg='Salut LayerBond3D! Vreau sa comand:%0A'+cart.map(i=>`- ${i.name} x${i.qty} = ${(i.price*i.qty).toFixed(2)} lei`).join('%0A')+'%0A Total: '+total.toFixed(2)+' lei'; document.getElementById('checkoutBtn').href='https://wa.me/40748340919?text='+msg; document.getElementById('checkoutBtn').style.display='block';}
+function changeQty(i,d){cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); renderCart();}
+function removeItem(i){cart.splice(i,1); renderCart();}
+function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open); document.getElementById('overlay').classList.toggle('show',open);}
+function openImg(src){document.getElementById('lightImg').src=src; document.getElementById('lightbox').classList.add('show');}
+function closeImg(){document.getElementById('lightbox').classList.remove('show');}
+renderCart();
+</script>
 </body>
 </html>
